@@ -1,15 +1,29 @@
--- =========================================================
--- Producer ID sequence initialization script
--- =========================================================
+CREATE SEQUENCE IF NOT EXISTS public.my_sequence MINVALUE 0 START WITH 0 INCREMENT BY 1;
 
--- Create sequence if it does not exist
-CREATE SEQUENCE IF NOT EXISTS producer_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
+ALTER SEQUENCE public.my_sequence MINVALUE 0 RESTART WITH 0;
 
--- Reset sequence to 1 (useful for development environments)
--- This ensures deterministic IDs per fresh environment
-ALTER SEQUENCE producer_id_seq RESTART WITH 1;
+CREATE DATABASE "0";
+CREATE DATABASE "1";
+CREATE DATABASE "2";
+CREATE DATABASE "3";
+CREATE DATABASE "4";
+CREATE DATABASE "5";
+CREATE DATABASE "6";
+CREATE DATABASE "7";
+CREATE DATABASE "8";
+CREATE DATABASE "9";
+CREATE DATABASE "10";
+CREATE DATABASE "11";
+CREATE DATABASE "12";
+CREATE DATABASE "13";
+CREATE DATABASE "14";
+CREATE DATABASE "15";
+CREATE DATABASE "16";
+CREATE DATABASE "17";
+CREATE DATABASE "18";
+CREATE DATABASE "19";
+CREATE DATABASE "20";
+CREATE DATABASE "21";
+CREATE DATABASE "22";
+CREATE DATABASE "23";
+CREATE DATABASE "24";
