@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <File Path="docker-compose.yaml" />
+    <Project Path="src/Hedge.Rmq.Consumer/Hedge.Rmq.Consumer.csproj" />
+    <Project Path="src/Hedge.Rmq.Producer/Hedge.Rmq.Producer.csproj" />
+    <Project Path="src/Hedge.Rmq.Service.Common/Hedge.Rmq.Service.Common.csproj" />
+  </Folder>
+</Solution>

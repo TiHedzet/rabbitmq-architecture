@@ -1,0 +1,68 @@
+version: '3.4'
+services:
+  db:
+    image: postgres:latest
+    restart: always
+    ports:
+      - 5432:5432
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    
+  rabbitmq:
+    image: rabbitmq:4.2.5-management-alpine
+    restart: always
+    ports:
+      - 5672:5672
+      - 15672:15672
+    environment:
+      RABBITMQ_DEFAULT_USER: root
+      RABBITMQ_DEFAULT_PASS: root
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  otel:
+    image: grafana/otel-lgtm
+    restart: always
+    ports:
+      - 3000:3000
+      - 4317:4317
+      - 4318:4318
+  
+  producer:
+    build:
+      context: .
+      dockerfile: src/Hedge.Rmq.Producer/Dockerfile
+    restart: always
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: root
+      RABBITMQ_PASS: root
+  consumer:
+    build:
+      context: .
+      dockerfile: src/Hedge.Rmq.Consumer/Dockerfile
+    restart: always
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: root
+      RABBITMQ_PASS: root
